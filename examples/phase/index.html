@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>相位 · Phase 海报工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#191919;background:#e6e6e4;display:flex;min-height:100vh;min-width:940px;--blue:#2037ef}
+aside{width:clamp(314px,25vw,425px);background:#fbfbfa;display:flex;flex-direction:column;padding:5vh 3vw;gap:4vh}
+header,section,label,button{display:flex;align-items:center;justify-content:space-between}
+header{justify-content:start;gap:12px;font:bold 29px Arial;letter-spacing:-1.5px;margin-bottom:3vh}
+header svg{color:var(--blue)}
+button{cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;transition:transform .2s}button:hover{transform:translateY(-2px)}
+section{padding-bottom:17px;border-bottom:1px solid #ddd;font-weight:600}section button{font-size:13px;color:#555}
+label{flex-wrap:wrap;gap:16px}output{font:15px monospace}
+input{appearance:none;margin:0;background:linear-gradient(to right,#202020 var(--pct),#dadad8 var(--pct));width:100%;height:4px;border-radius:4px;cursor:pointer}
+input::-webkit-slider-thumb{appearance:none;background:white;border-radius:50%;box-shadow:0 1px 5px #0003,0 0 1px #0007;width:19px;height:19px}
+nav{display:flex;gap:16px;margin:19px 4px 0}
+nav button{height:29px;width:29px;border-radius:50%;background:var(--ink)}
+[aria-pressed=true]{outline:1px solid;outline-offset:4px}
+#save{margin-top:auto;background:#191919;color:white;height:52px;justify-content:center;gap:12px;border-radius:11px}
+main{flex:1;display:grid;place-items:center;background:radial-gradient(#0002 .7px,transparent .85px) 0 0/16px 16px;position:relative}
+#poster{width:min(61vw,68vh);box-shadow:0 18px 35px -12px #0003,0 2px 5px #0001}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style>
+<aside><header><svg width="36" height="36" viewBox="0 0 36 36" stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="18" cy="18" rx="7" ry="17"/><ellipse cx="18" cy="18" rx="7" ry="17" transform="rotate(60 18 18)"/><ellipse cx="18" cy="18" rx="7" ry="17" transform="rotate(-60 18 18)"/></svg>Phase</header>
+<section>海报参数<button id="reset">重置</button></section>
+<label>扭转<output></output><input type="range" min="0" max="180" value="56" aria-label="扭转"></label>
+<label>密度<output></output><input type="range" min="28" max="220" value="144" aria-label="密度"></label>
+<label>振幅<output></output><input type="range" min="0" max="100" value="67" aria-label="振幅"></label>
+<div>油墨<nav></nav></div>
+<button id="save"><svg width="18" height="18" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M9 1v11l-4-4m4 4 4-4M2 12v4h14v-4"/></svg>导出 SVG</button></aside>
+<main><svg id="poster" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" style="height:auto" role="img" aria-label="相位曲线海报">
+<rect width="800" height="1000" fill="#fffef7"/><g id="print" fill="#2037ef" font-family="Helvetica Neue,Arial,sans-serif">
+<text x="32" y="163" font-size="171" font-weight="bold" letter-spacing="-12">Phase</text>
+<text x="759" y="71" font-size="32" text-anchor="end" font-weight="bold">相位</text><text x="759" y="157" text-anchor="end" font-size="24">Fig. 01</text>
+<g id="lines" fill="none" stroke-width="1.35"></g>
+<path d="M40 919H760v2H40z"/><text x="40" y="965" font-size="23" font-weight="bold">Harmonic Studies</text><text id="params" x="760" y="965" font-family="monospace" text-anchor="end" font-size="21"></text></g></svg></main>
+<script>
+const $=s=>document.querySelector(s),inputs=[...document.querySelectorAll('input')],inks=['#2037ef','#ed441a','#006550','#222222','#994abc']
+function draw(){
+ const [tw,n,amp]=inputs.map((el,i)=>{el.previousElementSibling.value=el.value+(i===0?'°':'');el.style.setProperty('--pct',100*(el.value-el.min)/(el.max-el.min)+'%');return +el.value})
+ const pi=Math.PI,c=Math.cos,s=Math.sin,k=amp/100,a=tw*pi/180
+ let shapes='',maxX=0,maxY=0
+ for(let i=0;i<n;i++){
+ const t=2*pi*i/n,angle=t+a*s(2*t)+.35,rx=127+55*k*c(2*t),ry=44+82*k*(1+s(2*t))/2,
+ x=216*c(t)+45*k*s(3*t),y=183*s(t)+92*k*c(3*t+a)
+ maxX=Math.max(maxX,Math.abs(x)+Math.hypot(rx*c(angle),ry*s(angle)))
+ maxY=Math.max(maxY,Math.abs(y)+Math.hypot(rx*s(angle),ry*c(angle)))
+ shapes+='<ellipse cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" rx="'+rx.toFixed(2)+'" ry="'+ry.toFixed(2)+'" transform="rotate('+[angle*180/pi,x,y].map(v=>v.toFixed(2)).join(' ')+')"/>'
+ }
+ $('#lines').innerHTML=shapes;$('#lines').setAttribute('transform','translate(400 546) scale('+350/maxX+' '+327/maxY+')')
+ $('#params').textContent=tw+'°  /  '+n+'  /  '+amp
+}
+inputs.forEach(el=>el.oninput=draw)
+function choose(i){$('#print').setAttribute('fill',inks[i]);$('#lines').setAttribute('stroke',inks[i]);[...$('nav').children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j))}
+inks.forEach((ink,i)=>{const b=document.createElement('button');b.style.setProperty('--ink',ink);b.title=['群青','朱红','松绿','墨黑','紫罗兰'][i];b.setAttribute('aria-label',b.title);b.onclick=()=>choose(i);$('nav').append(b)})
+$('#reset').onclick=()=>{inputs.forEach(el=>el.value=el.defaultValue);choose(0);draw()}
+$('#save').onclick=()=>{const a=document.createElement('a'),svg=$('#poster').cloneNode(true);svg.removeAttribute('style');a.href=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));a.download='Phase.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+choose(0);draw()
+</script></html>

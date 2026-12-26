@@ -1,0 +1,4 @@
+interface:
+  display_name: "Silk Web"
+  short_description: "Design and review refined websites and editable presentations"
+  default_prompt: "用 $silk-web 帮我做个个人主页。"

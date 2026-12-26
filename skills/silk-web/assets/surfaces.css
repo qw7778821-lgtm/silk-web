@@ -1,0 +1,59 @@
+/* Optional surface primitives. Apply to subject parts, never to the page.
+   Set --silk-base on the part. For turned metal set --silk-cx/cy to its axis.
+   The object owns its dimensions, shape and position. */
+.silk-turned {
+  background-color: var(--silk-base, #b6b8bb);
+  background-image:
+    repeating-radial-gradient(circle at var(--silk-cx,50%) var(--silk-cy,50%),
+      transparent 0 2px, rgb(0 0 0 / .045) 2.5px, transparent 3px),
+    conic-gradient(from -40deg at var(--silk-cx,50%) var(--silk-cy,50%),
+      #ffffff96, #ffffff08 12%, #0000002b 25%, #ffffff0a 40%,
+      #ffffff68 50%, #ffffff08 63%, #00000037 76%, #ffffff08 92%, #ffffff96);
+}
+.silk-brushed {
+  background-color: var(--silk-base, #b5b6b9);
+  background-image:
+    repeating-linear-gradient(var(--silk-grain, 0deg), #fff1 0, transparent 1px 3px, #0000000a 4px),
+    linear-gradient(var(--silk-light, 115deg), #00000017, #ffffff7a 27%, transparent 58%, #00000029);
+}
+.silk-matte {
+  background-color: var(--silk-base, #e3dfd8);
+  background-image: linear-gradient(var(--silk-light, 135deg), #ffffff80, transparent 44%, #00000026);
+}
+.silk-weave {
+  background-color: var(--silk-base, #a9a49f);
+  background-image:
+    repeating-linear-gradient(38deg, #ffffff24 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-38deg, #0000001a 0 1px, transparent 1px 5px),
+    linear-gradient(var(--silk-light, 135deg), #ffffff50, transparent 42%, #00000035);
+}
+/* A light floating control surface. No simulated refraction. */
+.silk-lens {
+  color: #19191b;
+  background: #fafafa;
+  border: 1px solid #0002;
+  box-shadow: inset 0 1px 0 #fffe, 0 3px 12px #00000014;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .silk-lens:not([data-solid]) {
+    background: linear-gradient(155deg, #fffffff2, #ffffffbd);
+    -webkit-backdrop-filter: blur(16px) saturate(115%);
+    backdrop-filter: blur(16px) saturate(115%);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .silk-lens, .silk-lens:not([data-solid]) {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .silk-turned, .silk-brushed, .silk-matte, .silk-weave {
+    background: Canvas;
+    outline: 1px solid CanvasText;
+  }
+}

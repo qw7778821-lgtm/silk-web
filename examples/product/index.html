@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auvli · Dial 系列桌面音量旋钮</title>
+<style>
+*{box-sizing:border-box}
+:root{--edge:clamp(22px,7vw,150px);--accent:#d44710;--rule:#bfbeb8;--paper:#f8f7f3}
+body{margin:0;background:var(--paper);color:#1b1c1a;font-family:"Helvetica Neue","PingFang SC",sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:#a5350c}
+a:focus-visible,button:focus-visible,#level:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+header,footer,nav,.controls,.caption{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:80px;position:absolute;top:0;inset-inline:var(--edge);z-index:2}
+.brand{display:flex;align-items:center;gap:9px;font-size:26px;font-weight:600;letter-spacing:-1.3px}
+nav{gap:clamp(20px,3vw,54px);font-size:14px}
+nav a,footer a{padding:14px 0}
+.hero{position:relative;isolation:isolate;display:grid;align-items:center;padding:80px var(--edge) 132px;min-height:max(620px,calc(37vw + 208px),min(100svh,74vw));overflow:hidden}
+h1,h2,p{margin:0}
+h1{font-size:clamp(64px,8.4vw,176px);letter-spacing:-.05em;line-height:1.08;font-weight:500}
+.hero p{font-size:clamp(19px,1.67vw,32px);margin:14px 0 0 .22em;letter-spacing:.13em}
+.hero img{position:absolute;z-index:-1;right:-5%;top:48%;transform:translateY(-50%);width:73%;mask-image:linear-gradient(90deg,transparent,#000 20%),linear-gradient(transparent,#000 17%,#000 83%,transparent);mask-composite:intersect}
+.controls{position:absolute;bottom:6%;inset-inline:var(--edge);gap:2vw}
+.controls[hidden]{display:none}
+label{font-size:14px}
+button{border:0;color:inherit;background:none;padding:10px;display:grid;place-items:center;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:var(--accent)}
+button[aria-pressed=true] .wave,button[aria-pressed=false] .cross{display:none}
+output{font:500 27px "Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums;text-align:right;min-width:3.2em}
+output:after{content:' %';font-size:15px}
+.scale{flex:1;height:50px;position:relative;margin:0 7px}
+.ticks{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+i{width:1px;height:13px;background:#85847f;transition:transform .16s,background .16s}
+i:nth-child(10n+1){height:24px;background:#343531}
+i.active{background:var(--accent);transform:scaleY(1.28)}
+#level{position:absolute;top:0;left:-7px;width:calc(100% + 14px);margin:0;appearance:none;background:none;height:100%;cursor:ew-resize;accent-color:var(--accent)}
+#level::-webkit-slider-thumb{appearance:none;width:14px;height:43px;background:linear-gradient(to right,transparent 5px,var(--accent) 5px 9px,transparent 9px)}
+#level::-moz-range-thumb{width:4px;height:43px;border:none;background:var(--accent)}
+#finish{background:white}
+.caption{padding:clamp(68px,8vw,160px) var(--edge);justify-content:space-between;gap:36px}
+h2{font-size:clamp(34px,4.3vw,92px);line-height:1.24;font-weight:500;letter-spacing:-.04em}
+.caption p{font-size:clamp(16px,1.32vw,24px);width:24em;max-width:46%;line-height:1.82;text-wrap:pretty}
+.crop{overflow:hidden;height:68svh;min-height:320px;max-height:66vw}
+.crop img{width:100%;height:100%;object-fit:cover;display:block}
+#spec{padding:9vw var(--edge);display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.diagram{width:min(78%,400px);margin-top:52px}
+dl{margin:0;font-size:clamp(15px,1.26vw,24px)}
+dl div{display:flex;justify-content:space-between;gap:1em;border-top:1px solid var(--rule);padding:1.15em 0;line-height:1.6}
+dt{color:#585852;flex-shrink:0}dd{margin:0;text-align:right}
+footer{border-top:1px solid var(--rule);margin:0 var(--edge);padding:22px 0;font-size:14px}
+@media(max-width:720px){
+header{height:67px}.brand{font-size:22px}.brand svg{width:25px}
+.hero{min-height:min(100svh,980px);padding:94px 0 120px;align-content:center;text-align:center}
+.hero p{font-size:17px;margin-top:9px}
+.hero img{position:relative;top:auto;right:auto;width:134vw;max-width:min(870px,max(350px,calc(150svh - 530px)));left:50%;transform:translateX(-50%);margin:1.5svh 0;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 17%,#000 83%,transparent)}
+.hero{grid-template-columns:minmax(0,1fr)}
+.controls{flex-wrap:wrap;gap:0;bottom:4%}
+.scale{order:3;flex:1 0 90%}
+button{margin-left:auto}output{font-size:22px;text-align:right;min-width:2.9em}
+i:nth-child(even){visibility:hidden}
+.caption{display:block;padding:58px var(--edge) 48px}
+.caption p{max-width:100%;margin-top:20px}
+.crop{height:52svh;max-height:118vw}
+#spec{grid-template-columns:100%;padding:64px var(--edge);gap:36px}
+.diagram{display:block;margin:32px auto 0}
+footer{font-size:12px}
+}
+@media(max-width:720px) and (max-height:690px){
+.hero{padding:78px 0 104px}
+.hero img{margin:0;max-width:max(345px,calc(150svh - 450px))}
+.controls{bottom:2%}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+.hero{--size:min(56vw,83svh);padding:84px var(--edge) 60px;min-height:max(610px,100svh);background:#f7f6f2}
+.intro{transform:translateY(-2vw)}
+h1{font-weight:550;font-size:clamp(66px,9.3vw,190px);letter-spacing:-.075em}
+.intro p{margin-left:5px;letter-spacing:.09em}
+.wheel{width:var(--size);aspect-ratio:1;position:absolute;right:5vw;top:51%;transform:translateY(-50%);touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+.wheel:active{cursor:grabbing}
+.meter,.knob,.face,.pointer{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.meter{width:100%;overflow:visible}
+.meter line{stroke-linecap:round;stroke-width:7}
+.knob{inset:15.5%;background:conic-gradient(#fff,#bdb9b5,#8c8987,#f9f7f4,#adaaa6,#fff);box-shadow:0 2px 2px #31251066,0 8px 8px #34271138,0 24px 30px -6px #42342836,0 40px 55px -28px #553f2052}
+.face{inset:1.35%;background:repeating-radial-gradient(circle,#74655013 0,transparent 1px,#ffffff12 1.6px,transparent 2.5px),conic-gradient(from 14deg,#d9d7d4,#f3f2f0 11%,#c1beba 24%,#e2e1de 35%,#cccac6 43%,#f7f6f4 53%,#c6c3bf 66%,#dfdddb 73%,#fafafa 88%,#d9d7d4);box-shadow:inset 0 0 0 1px #fff9,inset 0 -1px 3px #55473980}
+.pointer{transform:rotate(var(--angle,37.8deg))}
+.pointer:after{content:"";position:absolute;top:6%;left:48.25%;width:3.5%;aspect-ratio:1;background:#24231f;box-shadow:inset 0 2px 3px #000,0 1px 1px white;border-radius:100%}
+.controls{bottom:13%;right:auto;width:28vw;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px}
+.controls label{grid-column:1/-1;color:#57554f}
+#level:focus-visible{outline-offset:-2px}.scale{height:44px}.ticks{background:#d9d6d0;height:2px;top:21px}.ticks i{display:none}
+#level::-webkit-slider-thumb{width:14px;height:14px;border-radius:50%;background:#ef4a16}
+#level::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#ef4a16}
+output{font-size:22px;min-width:3em}
+.whole{margin:0 0 6vw;text-align:center}.whole img{display:block;width:min(940px,94%);margin:auto}.whole figcaption{padding:15px;color:#595854}
+@media(min-width:721px){.wheel{width:min(56vw,max(465px,83svh))}.controls{bottom:11%;width:min(30vw,380px)}}
+@media(max-width:720px){
+.hero{padding:85px 0 32px;min-height:100svh;gap:10px;align-content:space-evenly;justify-items:center}
+.wheel{position:relative;top:auto;right:auto;transform:none;width:min(98vw,max(240px,100svh - 302px),540px)}
+.intro{transform:none}.intro p{margin:4px 0 0;font-size:16px}h1{font-size:clamp(48px,13vw,76px)}
+.controls{position:static;width:min(82vw,385px);gap:2px 10px}.controls label{font-size:13px}.scale{order:0;width:auto}
+}
+@media(max-height:650px) and (max-width:720px){.hero{padding:70px 0 8px;gap:0}}
+
+/* Product family */
+:root{--tint:white}
+header{height:92px;gap:16px}
+.lineup{gap:clamp(18px,4vw,88px);position:absolute;left:50%;transform:translateX(-50%)}
+.lineup a{display:flex;align-items:center;flex-direction:column;white-space:nowrap;font-size:13px;gap:5px;min-width:46px}
+.lineup svg{height:27px;fill:none;stroke:currentColor;stroke-width:1.4}
+.jump{font-size:14px;padding:14px 0}
+.finishes{margin:clamp(22px,4vh,58px) 0 0;padding:0;min-width:0;border:0}
+.finishes legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.chips{display:flex;align-items:center;gap:3px;margin-left:-4px}
+.chips label{display:grid;place-items:center;width:44px;height:44px;position:relative;cursor:pointer}
+.chips input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.chips span{display:block;width:27px;height:27px;border-radius:50%;background:linear-gradient(152deg,#fff3,transparent 55%,#0001),var(--chip);box-shadow:inset 0 1px 3px #24180539;transition:transform .18s}
+.chips input:checked+span{outline:1.5px solid #282723;outline-offset:4px}
+.chips input:focus-visible+span{outline:3px double #1d5b96;outline-offset:4px}
+.chips label:hover span{transform:scale(1.075)}
+.tone{font-size:14px;margin:8px 0 0 4px;color:#52514e}
+.knob,.portrait{isolation:isolate}
+.knob:after{position:absolute;content:"";inset:0;background:var(--tint);mix-blend-mode:multiply;border-radius:50%;transition:background .33s}
+.pointer{z-index:1}.pointer:after{transition:background .25s}
+[data-finish="graphite"] .pointer:after{background:#fff;box-shadow:0 1px 3px #252525}
+.portrait{position:relative;max-width:980px;margin:auto}
+.portrait img{width:100%;height:auto}
+.portrait svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--tint);mix-blend-mode:multiply;transition:fill .33s}
+.whole{width:min(88%,980px);margin:auto auto 8vw}
+.whole figcaption{font-size:22px;color:#242424;padding:26px 0 6px}
+.whole .finishes{margin:0}.whole .chips{justify-content:center;margin:0}
+.crop{position:relative}.crop span{position:absolute;bottom:20px;right:24px;color:#28221d;background:#fcfbf3e6;padding:7px 12px;font-size:13px;border-radius:18px}
+#duo{text-align:center;background:#fcf5ec;padding:clamp(64px,8vw,150px) 0;overflow:hidden}
+.duocopy h2{font-size:clamp(62px,8.6vw,174px);letter-spacing:-.07em;margin:10px auto 18px;line-height:1.05}
+.duocopy p{font-size:clamp(17px,1.55vw,32px);line-height:1.55}
+.duocopy p:first-child{font-size:15px;letter-spacing:.18em;color:#545e63}
+#duo img,#extras img{display:block;width:100%;height:auto;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+#duo img{width:min(93%,1280px);margin:-1vw auto 0}
+#duo a,td a,th a{text-decoration:underline;text-underline-offset:6px}
+#extras{padding:9vw var(--edge);background:#fbf1e3;display:grid;grid-template-columns:1fr 1.65fr;align-items:center;gap:6vw}
+#extras h2{margin-bottom:36px}details{border-top:1px solid #14141433}summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;padding:20px 0;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:24px;font-weight:300}details[open] summary:after{content:'−'}
+details p{padding:0 0 22px;line-height:1.75;color:#59544d}
+#compare{padding:9vw var(--edge);max-width:1460px;margin:auto}
+table{margin-top:54px;width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}
+th,td{border-bottom:1px solid #cccac3;padding:22px 12px 22px 0;line-height:1.6;vertical-align:top}
+tr>:first-child{width:22%;font-weight:400;color:#575855}
+thead th{font-size:clamp(20px,2.25vw,42px);letter-spacing:-.04em}
+#selection{font-size:.9em;color:#575855}
+footer{display:block}
+.map{display:grid;grid-template-columns:repeat(3,1fr);padding:40px 0;gap:20px}
+.map div{display:grid;justify-items:start;gap:5px}.map a{padding:7px 0;color:#555}
+footer a:hover,.map a:hover{text-decoration:underline}
+footer details p{max-width:46em}
+.end{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.end a{white-space:nowrap}small{line-height:1.7;color:#565650}
+@media(min-width:721px){.hero{min-height:max(720px,100svh)}.intro{transform:translateY(-1.3vw);width:max-content}.controls{bottom:8%}}
+@media(max-width:720px){
+header{height:72px;inset-inline:5vw;gap:4px}.lineup{position:static;transform:none;gap:2.6vw}.lineup a{font-size:12px;gap:3px}.lineup svg{height:21px}.jump{display:none}
+.hero{padding:80px 0 14px;gap:6px}.hero p{font-size:15px}
+.wheel{width:min(94vw,max(208px,100svh - 345px),520px)}
+.finishes{margin:9px 0 0}.chips{margin:0;justify-content:center}.chips span{width:23px;height:23px}.tone{margin:2px 0 0;font-size:13px}
+#extras{display:flex;flex-direction:column-reverse;gap:20px;padding:15vw var(--edge)}#extras div{width:100%}
+#extras h2{margin-bottom:20px}#compare{padding:70px var(--edge)}#compare h2{font-size:7vw}
+table{margin-top:22px;font-size:14px}th,td{padding:16px 5px 16px 0}thead th{font-size:18px}
+.map{grid-template-columns:1fr 1fr;gap:26px}.map div:last-child{grid-column:1/-1}
+.end small{font-size:12px}
+}
+@media(max-width:720px) and (max-height:650px){.hero{padding:72px 0 4px;gap:2px}.hero h1{font-size:42px}.finishes{margin-top:4px}.wheel{width:min(70vw,100svh - 344px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media(max-width:720px) and (max-height:480px){.wheel{width:min(70vw,250px)}}
+@media(min-width:721px) and (max-height:750px){.hero{min-height:max(620px,100svh)}}
+</style>
+<header id="top">
+<a class="brand" href="#top"><svg aria-hidden="true" width="31" height="33" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M2 19V11M8.5 25V5M15 29V1M21.5 25V5M28 19V11"/></svg>Auvli</a>
+<nav class="lineup" aria-label="产品系列">
+<a href="#dial"><svg viewBox="0 0 40 26"><ellipse cx="20" cy="9" rx="12" ry="6"/><path d="M8 9v7a12 6 0 0 0 24 0V9"/></svg>Dial 01</a>
+<a href="#duo"><svg viewBox="0 0 40 26"><rect x="2" y="5" width="36" height="17" rx="5"/><circle cx="11" cy="13" r="4.5"/><circle cx="29" cy="13" r="4.5"/><path d="M18 13h4"/></svg>Dial Duo</a>
+<a href="#extras"><svg viewBox="0 0 40 26"><ellipse cx="20" cy="13" rx="12" ry="9"/><path d="M9 16q11 6 21 0M7 7l3 3m18-6 3 3"/></svg>配件</a>
+</nav><a class="jump" href="#compare">比较型号 <span aria-hidden="true">↓</span></a>
+</header>
+<main>
+<section class="hero" id="dial">
+<div class="intro"><h1>Dial 01</h1><p>桌面音量旋钮</p><fieldset hidden class="finishes"><legend>机身颜色</legend><div class="chips"><label title="原色银"><input type="radio" name="heroTone" aria-label="原色银" value="silver" data-name="原色银" data-tint="#ffffff" checked><span style="--chip:#d9d7d4"></span></label><label title="雾海蓝"><input type="radio" name="heroTone" aria-label="雾海蓝" value="blue" data-name="雾海蓝" data-tint="#9bbddb" ><span style="--chip:#90abc3"></span></label><label title="鼠尾草绿"><input type="radio" name="heroTone" aria-label="鼠尾草绿" value="sage" data-name="鼠尾草绿" data-tint="#aec39e" ><span style="--chip:#98a58d"></span></label><label title="杏桃金"><input type="radio" name="heroTone" aria-label="杏桃金" value="rose" data-name="杏桃金" data-tint="#ffbe94" ><span style="--chip:#e4b092"></span></label><label title="石墨灰"><input type="radio" name="heroTone" aria-label="石墨灰" value="graphite" data-name="石墨灰" data-tint="#626771" ><span style="--chip:#505256"></span></label></div><div class="tone" aria-live="polite">原色银</div></fieldset></div>
+<div class="wheel" hidden>
+<svg class="meter" viewBox="0 0 600 600" aria-hidden="true"></svg>
+<div class="knob" aria-hidden="true"><div class="face"><div class="pointer"></div></div></div>
+</div><noscript><img style="aspect-ratio:3 / 2" src="dial.jpg" alt="银色铝合金旋钮与圆形底座"></noscript>
+<div class="controls" hidden>
+<label for="level">拖动调音 · 轻点旋钮静音</label>
+<div class="scale"><div class="ticks" aria-hidden="true"></div><input id="level" type="range" min="0" max="100" value="64"></div>
+<button type="button" aria-label="静音" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 10H8L14 5V23L8 18H3Z"/><path class="wave" d="M18 10Q22 14 18 18M21.5 6Q29 14 21.5 22"/><path class="cross" d="M19 11L25 17M25 11L19 17"/></svg></button>
+<output for="level">64</output>
+</div>
+</section>
+<section id="finish">
+<div class="caption"><h2>一格，刚刚好。</h2>
+<p>细密的直纹沿铝合金外圈排开。指腹轻轻一拨，就能逐格调整音量。按下顶面静音，再按一次，回到刚才的音量。</p></div>
+<figure class="whole"><div class="portrait"><img src="dial.jpg" alt="原色银旋钮与圆形底座" loading="lazy"><svg aria-hidden="true" viewBox="0 0 720 480"><path d="M111 177C111 120 220 72 360 72S608 118 608 178L607 291Q607 304 601 317C598 373 494 416 359 416S121 375 117 318Q112 304 112 288Z"/></svg></div><figcaption>Dial 01</figcaption><fieldset hidden class="finishes"><legend>机身颜色</legend><div class="chips"><label title="原色银"><input type="radio" name="photoTone" aria-label="原色银" value="silver" data-name="原色银" data-tint="#ffffff" checked><span style="--chip:#d9d7d4"></span></label><label title="雾海蓝"><input type="radio" name="photoTone" aria-label="雾海蓝" value="blue" data-name="雾海蓝" data-tint="#9bbddb" ><span style="--chip:#90abc3"></span></label><label title="鼠尾草绿"><input type="radio" name="photoTone" aria-label="鼠尾草绿" value="sage" data-name="鼠尾草绿" data-tint="#aec39e" ><span style="--chip:#98a58d"></span></label><label title="杏桃金"><input type="radio" name="photoTone" aria-label="杏桃金" value="rose" data-name="杏桃金" data-tint="#ffbe94" ><span style="--chip:#e4b092"></span></label><label title="石墨灰"><input type="radio" name="photoTone" aria-label="石墨灰" value="graphite" data-name="石墨灰" data-tint="#626771" ><span style="--chip:#505256"></span></label></div><div class="tone" aria-live="polite">原色银</div></fieldset></figure><div class="crop"><img alt="工艺参考：原色银样机的金属滚花与切削边缘" src="detail.jpg"><span>原色银 · 工艺特写</span></div>
+</section>
+<section id="spec">
+<div><h2>技术规格</h2>
+<svg class="diagram" viewBox="0 0 330 130" role="img" aria-label="侧视尺寸图，直径 72 毫米，高 28 毫米">
+<defs><pattern id="ridge" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M2 0V4" stroke="#969691" stroke-width=".8"/></pattern></defs>
+<g stroke="#393a36" fill="none"><rect x="15" y="7" width="216" height="62" rx="4" fill="url(#ridge)"/><rect x="15" y="73" width="216" height="18" rx="3"/><path d="M15 100v10m0-5h216m0-5v10M240 7h10m-5 0v84m-5 0h10"/></g><g fill="#393a36" font-size="14"><text x="123" y="126" text-anchor="middle">Ø 72 mm</text><text x="255" y="54">28 mm</text></g></svg>
+</div>
+<dl>
+<div><dt>机身</dt><dd>铝合金 · <span id="finishName">原色银</span></dd></div>
+<div><dt>重量</dt><dd>210 g</dd></div>
+<div><dt>操作</dt><dd>旋转调节音量<br>按压静音或恢复</dd></div>
+<div><dt>连接与供电</dt><dd>USB-C 有线</dd></div>
+<div><dt>系统支持</dt><dd>macOS 13 及以上<br>Windows 10 及以上</dd></div>
+<div><dt>随附配件</dt><dd>1 m USB-C 数据线</dd></div>
+</dl>
+</section>
+<section id="duo">
+<div class="duocopy"><p>旗舰双旋钮</p><h2>Dial Duo</h2><p>左手调人声，右手调伴奏。<br>两路音量，各有分寸。</p></div>
+<img src="duo.jpg" width="1536" height="1024" loading="lazy" alt="冰川蓝双旋钮控制台，中间为橙色电平指示灯">
+<a href="#compare">比较两款 Dial ↓</a>
+</section>
+<section id="extras">
+<div><h2>桌面搭配</h2>
+<details open><summary>软木底垫</summary><p>给 Dial 01 垫上一层软木。直径 90 毫米，边缘露出一圈陶土橙。</p></details>
+<details><summary>USB-C 编织短线</summary><p>30 厘米，适用于 Dial 01 和 Dial Duo。接在桌面扩展坞旁，少绕一圈线。</p></details>
+</div>
+<img src="kit.jpg" alt="陶土橙圆形软木垫和一根米白色编织线" width="1536" height="1024" loading="lazy">
+</section>
+<section id="compare"><h2>哪款适合你的桌面？</h2>
+<table aria-label="型号对比"><thead><tr><td></td><th scope="col"><a href="#dial">Dial 01 ↑</a></th><th scope="col"><a href="#duo">Dial Duo ↑</a></th></tr></thead>
+<tbody><tr><th scope="row">用途</th><td>日常听歌、通话</td><td>录音、直播混音</td></tr>
+<tr><th scope="row">控制</th><td>单旋钮，总音量</td><td>双旋钮，独立调节人声和伴奏</td></tr>
+<tr><th scope="row">颜色</th><td>五色可选<br><span id="selection">当前为原色银</span></td><td>冰川蓝</td></tr>
+<tr><th scope="row">连接</th><td>USB-C</td><td>USB-C</td></tr></tbody></table>
+</section></main>
+<footer><div class="map"><div><strong>系列</strong><a href="#dial">Dial 01</a><a href="#duo">Dial Duo</a><a href="#extras">配件</a></div>
+<div><strong>了解产品</strong><a href="#finish">工艺与选色</a><a href="#spec">技术规格</a><a href="#compare">比较型号</a></div>
+<div><strong>更多页面</strong><a href="../architecture/index.html">隙间建筑事务所 ↗</a><a href="../designer/index.html">许苇作品集 ↗</a><a href="../index.html">全部示例 ↗</a></div></div>
+<details id="help"><summary>如何试用旋钮？</summary><p>用鼠标转动圆盘或在触屏上左右滑动。点击圆心切换静音。键盘可聚焦音量滑杆，按方向键微调。切换外观不会改变音量。</p></details>
+<div class="end"><small>Auvli　虚构产品与规格，配色为模拟效果，调音不改变设备音量。</small><a href="#top">回到顶部 ↑</a></div></footer>
+<script>
+const slider=document.querySelector('#level'),mute=document.querySelector('.controls button'),ticks=document.querySelector('.ticks')
+let saved=64
+
+const wheel=document.querySelector('.wheel'), meter=document.querySelector('.meter')
+wheel.hidden=false
+const rays=Array.from({length:81},(_,i)=>{
+ const line=document.createElementNS(meter.namespaceURI,'line')
+ line.setAttribute('transform','rotate('+(-135+i*270/80)+' 300 300)')
+ line.setAttribute('x1',300);line.setAttribute('x2',300);line.setAttribute('y1',76)
+ meter.append(line)
+ return line
+})
+let drag=null
+function angle(e){
+ const r=wheel.getBoundingClientRect()
+ return Math.atan2(e.clientX-r.left-r.width/2,r.top+r.height/2-e.clientY)*180/Math.PI
+}
+wheel.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ wheel.setPointerCapture(e.pointerId)
+ drag={x:e.clientX,y:e.clientY,a:angle(e),value:slider.valueAsNumber,moved:false}
+}
+wheel.onpointermove=e=>{
+ if(!drag||!wheel.hasPointerCapture(e.pointerId))return
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return
+ drag.moved=true
+ const a=angle(e),r=wheel.getBoundingClientRect()
+ if(e.pointerType==='touch'){
+ slider.value=Math.round(drag.value+(e.clientX-drag.x)*120/r.width);show();return
+ }
+ const radius=Math.hypot(drag.x-r.left-r.width/2,drag.y-r.top-r.height/2)
+ let next=radius<r.width*.13?drag.value+(e.clientX-drag.x+drag.y-e.clientY)*100/r.width:drag.value+((a-drag.a+540)%360-180)/2.7
+ slider.value=Math.round(Math.max(0,Math.min(100,next)))
+ if(radius>=r.width*.13){drag.a=a;drag.value=Math.max(0,Math.min(100,next))}
+ show()
+}
+wheel.onpointerup=e=>{
+ if(!drag||!wheel.hasPointerCapture(e.pointerId))return
+ if(!drag.moved){
+ const r=wheel.getBoundingClientRect()
+ if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width*.36)mute.click()
+ else{slider.value=Math.round((angle(e)+135)/2.7);show()}
+ }
+ drag=null
+}
+wheel.onlostpointercapture=()=>drag=null
+function show(){
+ const value=slider.valueAsNumber
+ wheel.style.setProperty('--angle',(-135+value*2.7)+'deg')
+ rays.forEach((line,i)=>{
+ const on=i<=value*.8&&value>0
+ const length=on?24+32*Math.pow(Math.sin(Math.PI*i/80),2):i%10===0?22:11
+ line.setAttribute('y2',76-length)
+ line.setAttribute('stroke',on?'hsl('+(42-47*i/80)+' 97% '+(49+6*i/80)+'%)':'#ceccc6')
+ })
+ if(value) saved=value
+ mute.setAttribute('aria-pressed',String(value===0))
+ document.querySelector('output').value=value
+ slider.setAttribute('aria-valuetext',value+'%')
+ ticks.style.background='linear-gradient(to right,#ef4a16 '+value+'%,#d9d6d0 '+value+'%)'
+}
+slider.oninput=show
+mute.onclick=()=>{slider.value=slider.valueAsNumber?0:saved;show()}
+show()
+document.querySelector('.controls').hidden=false
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),crop=document.querySelector('.crop')
+let queued=false
+function render(){
+ queued=false
+ const progress=Math.max(0,Math.min(1,1-crop.getBoundingClientRect().top/innerHeight))
+ crop.firstElementChild.style.transform=reduce.matches?'none':'scale('+(1+progress*.17)+')'
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(render)}}
+for(const e of ['scroll','resize','pageshow','load'])addEventListener(e,schedule,{passive:true})
+reduce.addEventListener('change',schedule)
+render()
+
+const finishes=[...document.querySelectorAll('.finishes input')]
+function selectFinish(control){
+ const {name,tint}=control.dataset
+ document.documentElement.style.setProperty('--tint',tint)
+ document.documentElement.dataset.finish=control.value
+ for(const other of finishes)other.checked=other.value===control.value
+ document.querySelectorAll('.tone').forEach(el=>el.textContent=name)
+ document.querySelector('#finishName').textContent=name
+ document.querySelector('#selection').textContent='当前为'+name
+ document.querySelector('.whole img').alt=name+'旋钮与圆形底座，配色示意'
+}
+for(const control of finishes)control.addEventListener('change',()=>selectFinish(control))
+document.querySelectorAll('.finishes').forEach(el=>el.hidden=false)
+selectFinish(finishes.find(el=>el.checked)||finishes[0])
+addEventListener('pageshow',()=>selectFinish(finishes.find(el=>el.checked)||finishes[0]))
+</script>
+</html>

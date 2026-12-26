@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隙间建筑事务所 · 借光宅</title>
+<meta name="description" content="杭州隙间建筑事务所的虚构项目展示。借光宅从一方内院开始，研究深进深住宅的自然采光。">
+<style>
+:root{--paper:#f9f8f4;--ink:#272720;--muted:#696861;--edge:clamp(24px,4vw,90px);--bar:clamp(88px,12svh,142px);--serif:'Songti SC','Noto Serif CJK SC',serif;color:var(--ink);background:var(--paper);font:16px/1.9 'PingFang SC','Microsoft YaHei',sans-serif;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{padding-inline:var(--edge)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #856044;outline-offset:5px}
+header,nav,.brand,footer,.next{display:flex;align-items:center}
+header,footer{justify-content:space-between;height:var(--bar)}
+.brand{font-weight:600;letter-spacing:.1em;gap:14px;font-size:18px}
+.brand svg{width:35px;height:auto}
+nav{gap:3.2vw;font-size:14px;letter-spacing:.09em}
+nav a,footer a{padding-block:11px;text-underline-offset:6px}
+nav a:hover,footer a:hover{text-decoration:underline}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(215px,18vw,360px);column-gap:var(--edge);align-items:end}
+img{width:100%;height:100%;object-fit:cover;display:block}
+.hero{height:clamp(41vw,calc(100svh - var(--bar) - var(--edge)),56vw);background:#e9e6df}
+aside{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;align-self:stretch}
+h1,h2{font:500 clamp(40px,3.4vw,70px)/1.28 var(--serif);letter-spacing:.08em}
+.meta,figcaption,footer{font-size:14px;color:var(--muted);letter-spacing:.05em}
+.meta{margin:14px 0 40px;font-variant-numeric:tabular-nums}
+p{text-wrap:balance}
+.note{font-size:clamp(15px,1.12vw,20px)}
+.next{margin-top:clamp(32px,8svh,100px);gap:20px;font-size:14px;letter-spacing:.06em;min-height:44px;border-bottom:1px solid}
+.next svg{transition:transform .2s}
+.next:hover svg,.next:focus-visible svg{transform:translateY(4px)}
+#inside{grid-column:1/-1;display:grid;grid-template-columns:subgrid;scroll-margin-top:var(--edge);margin:12vw 0 14vw}
+#inside figure{grid-column:1/2}
+#inside img{height:auto}
+figcaption{padding-top:14px}
+#inside section{align-self:center}
+h2{font-size:clamp(26px,2.15vw,46px);margin-bottom:1em}
+#studio{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:var(--edge);border-top:1px solid #aaa99f;padding:5vw 0 9vw;align-items:baseline}
+#studio p{max-width:28em}
+#contact a{display:inline-block;letter-spacing:.02em;font-size:clamp(18px,1.6vw,30px);font-family:Georgia,serif;border-bottom:1px solid}
+#contact p{font-size:14px;margin-top:16px;color:var(--muted)}
+footer{border-top:1px solid #d0cfc5}
+@media(max-width:960px){
+main{display:block}
+.hero{height:62vw}
+aside{display:grid;grid-template-columns:1fr 1.25fr;align-items:start;padding-top:30px;gap:0 var(--edge)}
+.meta{margin:8px 0 0}
+.next{margin-top:12px;justify-self:start;grid-column:2}
+#inside{display:block}
+#inside section{margin-top:44px;max-width:30em}
+#studio{grid-template-columns:1fr 2fr}
+#contact{grid-column:2}
+}
+@media(max-width:580px){
+:root{--edge:5vw;--bar:76px}
+.brand{font-size:15px;gap:9px;letter-spacing:.03em}
+.brand svg{width:26px}
+nav{font-size:13px;letter-spacing:0;gap:18px}
+.hero{height:clamp(72vw,46svh,96vw)}
+.hero img{object-position:18% center}
+aside{display:block;padding-top:28px}
+aside div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-bottom:17px}
+h1{font-size:34px}
+.meta,figcaption,footer{font-size:13px}
+.next{width:fit-content;margin-top:16px}
+#inside{margin:22vw 0}
+#inside section{margin-top:32px}
+h2{margin-bottom:16px}
+#studio{display:block;padding:45px 0 65px}
+#contact{margin-top:44px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.next svg{transition:none;transform:none!important}}
+aside{position:relative}.hero{position:relative;overflow:hidden}
+.hero .other{position:absolute;object-position:70% center;inset:0;clip-path:circle(0% at 73% 32%);transition:clip-path 1s cubic-bezier(.65,0,.2,1)}
+.hero .other[hidden]{display:none}main.inside .other{clip-path:circle(130% at 73% 32%)}
+.switch{-webkit-tap-highlight-color:transparent;border:0;color:inherit;background:none;padding:0;cursor:pointer;display:flex;align-items:center;gap:16px;text-align:left;font:inherit;font-size:14px;margin:0 0 auto;min-height:44px}
+.switch[hidden]{display:none}
+.switch svg{width:clamp(88px,9vw,145px);height:auto;display:block}
+.switch .sun{transform-origin:60px 60px;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.switch:hover .sun{transform:translate(4px,-5px)}
+.inside .switch .sun{transform:translate(-12px,24px)}
+.switch .ridge{transform-origin:60px 60px;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.inside .switch .ridge{transform:rotate(-24deg)}
+.switch span{border-bottom:1px solid #aba596}
+@media(min-width:961px){.switch{padding:3vh 0 20px;flex-wrap:wrap}.hero{min-height:550px}.next{margin-top:clamp(20px,5svh,70px)}}
+@media(max-width:960px){.switch{position:absolute;right:0;bottom:100%;transform:translateY(50%);background:var(--paper);padding:6px 12px 6px 6px;gap:7px;border-radius:50px 0 0 50px}.switch svg{width:50px}aside{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){.switch *,.hero .other{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top"><svg viewBox="0 0 36 31" fill="currentColor" aria-hidden="true"><path d="M0 30V1h24l-8 7H7v22zm12 0 8-7h9V1h7v29z"/></svg>隙间建筑事务所</a>
+<nav aria-label="站内导航"><a href="#studio">事务所</a><a href="#contact">联系</a></nav>
+</header>
+<main>
+<div class="hero"><img src="court.jpg" alt="日光照进借光宅的清水混凝土内院"><img class="other" hidden aria-hidden="true" src="inside.jpg" alt="从长凳看向树影"></div>
+<aside>
+<button hidden class="switch" aria-pressed="false" aria-label="切换庭院与室内视点">
+<svg aria-hidden="true" viewBox="0 0 120 120">
+<clipPath id="window"><circle cx="60" cy="60" r="58"/></clipPath>
+<g clip-path="url(#window)"><circle cx="60" cy="60" r="58" fill="#f2e7cf"/>
+<circle class="sun" cx="63" cy="53" r="41" fill="#ffa621"/>
+<g class="ridge"><path d="M-20 104L129 26V130H-20Z" fill="#5a623f"/>
+<path d="M-15 74L117 123H-15Z" fill="#283829"/></g></g></svg>
+<span>从室内看</span></button>
+<div><h1>借光宅</h1><p class="meta">杭州　住宅　2025</p></div>
+<p class="note">两侧紧邻人家，窗往哪里开？我们把院子留在屋子正中，让最深处的房间也能见到天光。</p>
+<a class="next" href="#inside">走进起居室 <svg width="18" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 2v19m-6-6 6 6 6-6"/></svg></a>
+</aside>
+<article id="inside">
+<figure><img src="inside.jpg" width="1536" height="1024" alt="从起居室的木长凳望向院里的树和墙上的影子"><figcaption>借光宅　／　起居室</figcaption></figure>
+<section><h2>一张长凳</h2><p class="note">长凳一半落在檐影里。坐在这里，正好能看见树影沿着对面的院墙慢慢移动。</p></section>
+</article>
+<section id="studio">
+<h2>隙间建筑事务所</h2>
+<p>我们在杭州做住宅设计和旧屋改造。接到委托后，通常会选两个不同的时段去现场，看看光从哪边进来，问问一家人平时喜欢坐在哪里。</p>
+<div id="contact"><h2>项目洽询</h2><a href="mailto:studio@xijian.example">studio@xijian.example</a><p>欢迎附上场地位置和现场照片。<br>演示邮箱，无法收信。</p></div>
+</section>
+</main>
+<footer><span>虚构事务所与项目展示</span><a href="#top">回到页首 ↑</a></footer>
+<script>
+const swap=document.querySelector('.switch'),scene=document.querySelector('main'),views=document.querySelectorAll('.hero img')
+swap.hidden=false; views[1].hidden=false
+swap.onclick=()=>{
+ const inside=scene.classList.toggle('inside')
+ swap.setAttribute('aria-pressed',inside)
+ swap.querySelector('span').textContent=inside?'回到院子':'从室内看'
+ views.forEach((im,i)=>im.setAttribute('aria-hidden',i!==Number(inside)))
+}
+</script></body>
+</html>

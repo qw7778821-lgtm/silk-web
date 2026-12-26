@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>形与色 · Silk Web</title>
+<style>
+*{box-sizing:border-box}body{background:#eae9e5;color:#242421;margin:0 auto;width:min(93%,1320px);font:16px/1.6 system-ui}header,nav,footer,section{display:flex;align-items:center;justify-content:space-between;gap:15px}header{padding:24px 0}h1{margin:0;font-size:28px;letter-spacing:-.03em}nav{gap:22px}button,a{color:inherit;font:inherit}button{border:none;background:transparent;cursor:pointer;padding:10px 0;color:#605f5b}button[aria-pressed=true]{color:black;font-weight:650;text-decoration:underline;text-underline-offset:8px}a{text-underline-offset:5px}figure{position:relative;margin:0 auto;width:min(100%,114svh);--cut:25%;background:#fff;box-shadow:0 10px 25px #1111}img{width:100%;display:block;aspect-ratio:1440/900}.old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}input{width:100%;height:100%;opacity:0;cursor:ew-resize;position:absolute;inset:0;margin:0;touch-action:pan-y}figure:has(input:focus-visible){outline:2px solid #1d4f94;outline-offset:4px}.line{width:2px;background:#252525;position:absolute;top:0;bottom:0;left:var(--cut);transform:translateX(-50%);pointer-events:none}.line:after{content:'↔';display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;background:#242421;border-radius:50%;color:white;font-size:22px}section,footer{margin:8px auto 0;width:min(100%,114svh);font-size:14px}footer{border-top:1px solid #cccac3;padding:10px 0 25px}footer a{white-space:nowrap}
+@media(max-width:720px){header{flex-wrap:wrap;gap:3px;padding:12px 0}h1{font-size:21px}nav{gap:15px;font-size:14px}figure{width:min(98%,32svh)}img{aspect-ratio:375/812}footer{align-items:start;flex-wrap:wrap;gap:5px}section{font-size:12px}footer p{margin:0}}
+</style>
+<header><h1>形与色</h1><nav><button aria-pressed="true">音量旋钮</button><button>借光宅</button><button>早市小印</button></nav><a id="live" href="product/index.html">体验新版 ↗</a></header>
+<figure><img class="now" alt="新版首屏"><img class="old" alt="初版首屏"><div class="line"></div><input aria-label="初版显示比例" type="range" min="0" max="100" value="25"></figure>
+<section><button id="before">只看初版</button><span>左右拖动分界线</span><button id="after">只看新版</button></section>
+<footer><p></p><a href="index.html">全部作品</a></footer>
+<script>
+const pages=['product','architecture','designer'],copy=['打开新版试试五种外观，旋转调音，再看双旋钮和桌面配件。','从院墙的斜线取形。打开新版，点太阳切换庭院与室内。','点印章分开看每一版，向下滚动可替《青花鱼》换一组纸和墨。']
+let index=0
+const mobile=matchMedia('(max-width:720px)'), range=document.querySelector('input'),buttons=document.querySelectorAll('nav button')
+function render(){
+ let name=pages[index]
+ document.querySelector('.old').src='../review/'+name+(mobile.matches?'-small':'-old')+'.png'
+ document.querySelector('.now').src=name+(mobile.matches?'375':'1440')+'.png'
+ document.querySelector('#live').href=name+'/index.html'
+ document.querySelector('p').textContent=copy[index]
+ buttons.forEach((el,i)=>el.setAttribute('aria-pressed',index===i))
+}
+function split(value){range.value=value;document.querySelector('figure').style.setProperty('--cut',value+'%');range.setAttribute('aria-valuetext','初版占 '+value+'%');document.querySelector('.line').hidden=value==0||value==100}
+buttons.forEach((el,i)=>el.onclick=()=>{index=i;render()})
+range.oninput=()=>split(range.value)
+range.onpointerdown=e=>{const b=range.getBoundingClientRect();split(Math.round((e.clientX-b.left)*100/b.width))}
+document.querySelector('#before').onclick=()=>split(100)
+document.querySelector('#after').onclick=()=>split(0)
+mobile.addEventListener('change',render)
+render();split(25)
+</script></html>

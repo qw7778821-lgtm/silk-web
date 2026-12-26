@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>许苇 · 独立平面设计师</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:91%;max-width:1560px;background:#faf9f6;color:#20201d;font:16px/1.65 system-ui}header,aside,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}header{padding:22px 0;border-bottom:1px solid #ceccc5}b{font-size:24px;margin-right:16px}a{color:inherit;text-underline-offset:5px}h1{font:600 clamp(32px,3.65vw,62px)/1.35 'Songti SC',serif;margin:4vh 0}aside{margin-bottom:14px}aside span{font-size:14px;color:#585851}button{border:0;padding:9px 10px;background:none;color:inherit;font:inherit;cursor:pointer;transition:background .2s}button:hover{background:#ebeae5}button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}figure{margin:0}svg{width:100%;display:block}.color{fill:var(--second)}.dark{fill:var(--ink)}.dark,.color{transition:opacity .35s}body[data-mode="1"] .color,body[data-mode="2"] .dark{opacity:0}h2{margin:18px 0 6px;font-size:20px;color:#20201d}figcaption{color:#4e4e48;max-width:23em;text-wrap:pretty}footer{margin:7vh 0 30px;padding-top:20px;border-top:1px solid #ceccc5;font-size:14px}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:52px}body{max-width:480px;width:89%}header,aside,button{font-size:14px}b{font-size:21px;margin-right:9px}h1{font-size:clamp(25px,6.7vw,34px);margin:38px 0}h1 span{display:block}aside{display:block}nav{margin:5px 0 0 -10px;}body:has(nav:not([hidden])) aside{position:sticky;top:0;z-index:1;background:#faf9f6;padding-top:6px;margin-bottom:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.headline{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:3vh 0}
+.stamp{-webkit-tap-highlight-color:transparent;width:clamp(116px,12vw,188px);padding:0;flex:none;transform:rotate(-12deg);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.stamp:active{transform:scale(.94)}.stamp[hidden]{display:none}.stamp:hover,.stamp:focus-visible{background:transparent;transform:rotate(13deg)}
+.star{mix-blend-mode:multiply;transform-origin:90px 84px}
+.star,.petals,.dark,.color{transition:transform .52s cubic-bezier(.22,1,.36,1),opacity .32s}
+[data-mode="1"] .petals,[data-mode="2"] .star{opacity:0;transform:translateX(-11px)}
+[data-mode="1"] .star{transform:scale(1.65) rotate(13deg)}
+[data-mode="1"] .color{transform:translateY(8px)}[data-mode="2"] .dark{transform:translateX(-6px)}
+nav button::before{content:"";width:.75em;height:.75em;display:inline-block;border-radius:50%;background:#232522;margin-right:.5em}
+nav button:first-child::before{background:linear-gradient(120deg,#ff5221 50%,#232522 50%)}
+nav button:last-child::before{background:#ff5221}
+@media(max-width:760px){.stamp{width:21vw;max-width:110px}.headline{margin:1vh 0}.headline h1{margin:28px 0}nav button{padding:9px 7px}}
+@media(max-width:370px){nav button{font-size:13px}}
+html{scroll-behavior:smooth}
+.more{display:inline-block;margin-top:14px;color:#182e59}
+#proof{margin:10vw 0 7vw;border-top:1px solid #ceccc5;padding-top:6vw;display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:6vw}
+#proof h2{font:600 clamp(36px,4.2vw,74px)/1.3 'Songti SC',serif;margin:14px 0 20px}
+#proof p{max-width:21em;text-wrap:pretty}
+#proof .inktitle{color:#625f56;font-size:14px}
+#proof svg{overflow:hidden}
+#proof fieldset{padding:0;border:0;margin:28px 0 0}
+#proof legend{font-size:14px;padding:0 0 6px}
+#proof label{display:inline-grid;place-items:center;width:46px;height:46px;position:relative;cursor:pointer}
+#proof input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+#proof label span{display:block;width:31px;height:31px;border-radius:50%;background:linear-gradient(130deg,var(--base) 0 33%,var(--a) 33% 66%,var(--b) 66%);box-shadow:inset 0 0 0 1px #161a2320}
+#proof input:checked+span{outline:1.5px solid;outline-offset:4px}
+#proof input:focus-visible+span{outline:3px double #134b91;outline-offset:4px}
+#proof .inkdark{fill:var(--ink)}#proof .inklight{fill:var(--second)}
+#proof svg *{transition:fill .28s}
+#proof figcaption{font-size:14px;margin:12px 0 0;max-width:none}
+#process{border-top:1px solid #ceccc5;padding:32px 0;display:grid;grid-template-columns:2fr 3fr;gap:6vw}
+#process h2{margin:0;font-size:25px}
+#process p{max-width:29em;margin:0 0 16px;text-wrap:pretty}
+footer .links{display:flex;gap:26px;align-items:center}
+@media(max-width:760px){#proof,#process{display:block}#proof{margin:70px 0 50px;padding-top:40px}#proof figure{margin-top:22px}#proof h2{font-size:34px}#process h2{margin:0 0 20px}footer .links{gap:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+<filter id="carve"><feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+<header id="top"><div><b>许苇</b>独立平面设计师</div><a href="#contact">联系我 ↓</a></header>
+<main><div class="headline"><h1>我逛完早市，<span>先刻版，再做饭。</span></h1>
+<button hidden class="stamp" aria-label="切换印版，当前为套印" title="试试分色">
+<svg viewBox="0 0 180 165" aria-hidden="true">
+<g filter="url(#carve)"><g class="petals"><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(0 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(30 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(60 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(90 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(120 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(150 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(180 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(210 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(240 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(270 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(300 88 82)"/><ellipse cx="88" cy="45" rx="17" ry="40" fill="#ff5325" transform="rotate(330 88 82)"/></g>
+<g class="star"><path fill="#1648cd" d="M76 52L100 53L101 74L123 66L130 87L109 95L124 113L105 125L91 107L77 125L59 111L73 95L51 87L58 66L77 74Z"/></g></g>
+</svg></button></div>
+<div class="collection"><aside><div>《早市小印》　<span>系列海报设计与插画 · 2026</span></div>
+<nav aria-label="查看分色" hidden><button aria-pressed="true">套印</button><button aria-pressed="false">只看深版</button><button aria-pressed="false">只看浅版</button></nav></aside>
+<section aria-label="早市小印"><figure><svg role="img" aria-label="橘红的扁柿子，墨色的蒂朝四面摊开。" viewBox="0 0 400 560" style="--ink:#272319;--second:#fa4811;--paper:#f5e7c6">
+ <rect width="400" height="560" fill="var(--paper)"/>
+ <g filter="url(#carve)"><g class="color"><path d="M-22 298Q22 110 184 165C320 102 418 236 383 373Q351 502 183 477Q-4 510 -22 298Z"/>
+<g fill="var(--paper)"><path d="M31 307Q41 207 126 217Q60 229 31 307M241 459Q348 436 350 345Q344 452 241 459"/><path d="M53.0 251q-8 23.220000000000002 -4 38.6q-11 -18.06 0 -43"/><path d="M59.6 259q-8 23.220000000000002 -8 35.6q-11 -18.06 0 -43"/><path d="M66.2 252q-8 23.220000000000002 8 35.5q-11 -18.06 0 -43"/><path d="M72.8 257q-8 23.220000000000002 -12 36.0q-11 -18.06 0 -43"/><path d="M79.4 252q-8 23.220000000000002 8 28.9q-11 -18.06 0 -43"/><path d="M290.0 398q-8 13.5 1 20.3q-11 -10.5 0 -25"/><path d="M295.8 395q-8 13.5 8 22.9q-11 -10.5 0 -25"/><path d="M301.5 396q-8 13.5 5 17.1q-11 -10.5 0 -25"/><path d="M307.2 404q-8 13.5 7 24.0q-11 -10.5 0 -25"/></g></g>
+<g class="dark"><path d="M189 188Q185 133 212 103L231 116Q200 151 205 182Q285 117 328 177Q281 174 238 203Q293 205 312 273Q242 275 191 219Q149 278 68 253Q102 196 149 202Q83 152 61 165Q122 124 189 188Z"/>
+<path fill="var(--paper)" d="M179 197L101 162L167 197M215 213Q259 221 292 257L244 226M164 217L104 244L142 223"/></g></g>
+ <g class="dark" font-family="Songti SC,serif" font-weight="900"><text x="18" y="79" font-size="73">霜柿</text>
+ <text x="378" text-anchor="end" y="42" font-family="Times" font-size="24">Nº 01</text>
+ <text x="378" text-anchor="end" y="73" font-size="17">早 市 小 印</text>
+ <path d="M23 503H377" stroke="var(--ink)" stroke-width="2"/>
+ <text x="22" y="538" font-size="29" font-family="Times" font-style="italic">Persimmon</text>
+ <text x="378" y="536" text-anchor="end" font-size="17">菜场物候志</text>
+ </g><rect width="400" height="560" filter="url(#grain)" opacity=".26" style="mix-blend-mode:multiply"/></svg>
+ <figcaption><h2>霜柿</h2>摊主让我捏一下。回家刻到最后，还是把柿子底下那一小块刻扁了。</figcaption></figure><figure><svg role="img" aria-label="三条蓝鱼交错排列，中间一条逆向游动。" viewBox="0 0 400 560" style="--ink:#182e59;--second:#2863d6;--paper:#d5e2e9">
+ <rect width="400" height="560" fill="var(--paper)"/>
+ <g filter="url(#carve)"><defs><g id="fish"><path d="M0 0Q90 -103 272 -7L335 -51L324 0L345 43L272 8Q130 100 0 0Z"/>
+<g fill="var(--paper)"><circle cx="40" cy="-8" r="10"/><path d="M68 -34Q114 0 57 32Q99 -3 68 -34M106 27L248 5L132 29"/><path d="M113.0 -24q-8 17.82 -3 22.5q-11 -13.86 0 -33"/><path d="M120.3 -28q-8 17.82 0 27.5q-11 -13.86 0 -33"/><path d="M127.6 -32q-8 17.82 3 32.5q-11 -13.86 0 -33"/><path d="M134.9 -28q-8 17.82 -17 23.8q-11 -13.86 0 -33"/><path d="M142.2 -32q-8 17.82 -14 30.9q-11 -13.86 0 -33"/><path d="M149.6 -33q-8 17.82 -3 23.9q-11 -13.86 0 -33"/><path d="M156.9 -22q-8 17.82 -7 26.5q-11 -13.86 0 -33"/><path d="M164.2 -31q-8 17.82 -12 29.4q-11 -13.86 0 -33"/><path d="M171.5 -26q-8 17.82 -10 22.9q-11 -13.86 0 -33"/><path d="M178.8 -30q-8 17.82 -11 29.4q-11 -13.86 0 -33"/><path d="M186.1 -23q-8 17.82 7 32.4q-11 -13.86 0 -33"/><path d="M193.4 -24q-8 17.82 6 22.9q-11 -13.86 0 -33"/><path d="M200.8 -25q-8 17.82 -2 28.2q-11 -13.86 0 -33"/><path d="M208.1 -27q-8 17.82 -11 25.8q-11 -13.86 0 -33"/><path d="M215.4 -31q-8 17.82 0 26.6q-11 -13.86 0 -33"/><path d="M222.7 -28q-8 17.82 -3 27.6q-11 -13.86 0 -33"/></g><circle cx="38" cy="-9" r="5"/></g></defs>
+<g class="color"><use href="#fish" transform="translate(12 209) rotate(-10)"/><use href="#fish" transform="translate(27 452) rotate(-11)"/></g>
+<g class="dark"><use href="#fish" transform="translate(395 264) rotate(169) scale(1.09)"/></g></g>
+ <g class="dark" font-family="Songti SC,serif" font-weight="900"><text x="18" y="79" font-size="73">青花鱼</text>
+ <text x="378" text-anchor="end" y="42" font-family="Times" font-size="24">Nº 02</text>
+ <text x="378" text-anchor="end" y="73" font-size="17">早 市 小 印</text>
+ <path d="M23 503H377" stroke="var(--ink)" stroke-width="2"/>
+ <text x="22" y="538" font-size="29" font-family="Times" font-style="italic">Mackerel</text>
+ <text x="378" y="536" text-anchor="end" font-size="17">菜场物候志</text>
+ </g><rect width="400" height="560" filter="url(#grain)" opacity=".26" style="mix-blend-mode:multiply"/></svg>
+ <figcaption><h2>青花鱼</h2>画到第二条鱼时，我把纸掉了个头。三条朝一个方向，太像在排队了。<br><a class="more" href="#proof">看试印稿 ↓</a></figcaption></figure><figure><svg role="img" aria-label="三片油菜叶斜着挤在纸上，深绿的叶脉穿过浅绿的叶子。" viewBox="0 0 400 560" style="--ink:#163d28;--second:#92b52c;--paper:#f1edcb">
+ <rect width="400" height="560" fill="var(--paper)"/>
+ <g filter="url(#carve)"><g transform="translate(22 15) scale(.89) rotate(-23 200 320)"><g transform="translate(111 158) rotate(-11)"><g class="color"><path d="M0 280Q-97 264 -64 180Q-110 120 -58 89Q-68 18 0 14Q64 12 54 86Q110 124 66 178Q106 269 0 280Z"/></g></g><g transform="translate(279 148) rotate(12)"><g class="color"><path d="M0 280Q-97 264 -64 180Q-110 120 -58 89Q-68 18 0 14Q64 12 54 86Q110 124 66 178Q106 269 0 280Z"/></g></g><g transform="translate(193 90) rotate(1)"><g class="color"><path d="M0 280Q-97 264 -64 180Q-110 120 -58 89Q-68 18 0 14Q64 12 54 86Q110 124 66 178Q106 269 0 280Z"/></g></g><g transform="translate(111 158) rotate(-11)"><g class="dark"><path d="M-27 380Q-7 175 -11 55L1 55L20 380ZM-6 204L-58 143L0 187L43 96L5 201M-4 133L-45 75L0 114L26 65L2 131"/></g></g><g transform="translate(279 148) rotate(12)"><g class="dark"><path d="M-27 380Q-7 175 -11 55L1 55L20 380ZM-6 204L-58 143L0 187L43 96L5 201M-4 133L-45 75L0 114L26 65L2 131"/></g></g><g transform="translate(193 90) rotate(1)"><g class="dark"><path d="M-27 380Q-7 175 -11 55L1 55L20 380ZM-6 204L-58 143L0 187L43 96L5 201M-4 133L-45 75L0 114L26 65L2 131"/></g></g><g class="color" fill="var(--paper)"><path fill="var(--paper)" d="M147 184q-2 -26 15 -21q8 16 -15 21M145 191q19 -17 10 9Z"/></g></g></g>
+ <g class="dark" font-family="Songti SC,serif" font-weight="900"><text x="18" y="79" font-size="73">油菜</text>
+ <text x="378" text-anchor="end" y="42" font-family="Times" font-size="24">Nº 03</text>
+ <text x="378" text-anchor="end" y="73" font-size="17">早 市 小 印</text>
+ <path d="M23 503H377" stroke="var(--ink)" stroke-width="2"/>
+ <text x="22" y="538" font-size="29" font-family="Times" font-style="italic">Bok choy</text>
+ <text x="378" y="536" text-anchor="end" font-size="17">菜场物候志</text>
+ </g><rect width="400" height="560" filter="url(#grain)" opacity=".26" style="mix-blend-mode:multiply"/></svg>
+ <figcaption><h2>油菜</h2>叶子上的虫洞太小，滚一遍墨就没了。我索性把刀换成了最宽的那把。</figcaption></figure></section></div>
+<article id="proof"><div><div class="inktitle">《青花鱼》试印稿</div><h2>鱼也有暖色吗？</h2>
+<p>头一遍印的是蓝。第二天还剩半盘印柿子的红墨，我顺手滚在鱼身上，又印了一张。</p>
+<fieldset hidden><legend>选一组纸和墨</legend><label style="--base:#d5e2e9;--a:#2863d6;--b:#182e59" title="海水蓝"><input type="radio" name="ink" aria-label="海水蓝" value="海水蓝" checked><span></span></label><label style="--base:#ffebc8;--a:#f1501b;--b:#771c31" title="柿子红"><input type="radio" name="ink" aria-label="柿子红" value="柿子红" ><span></span></label><label style="--base:#e9ebce;--a:#759731;--b:#163f38" title="松叶绿"><input type="radio" name="ink" aria-label="松叶绿" value="松叶绿" ><span></span></label><label style="--base:#eeddf1;--a:#a273bf;--b:#442048" title="葡萄紫"><input type="radio" name="ink" aria-label="葡萄紫" value="葡萄紫" ><span></span></label></fieldset></div>
+<figure><svg role="img" aria-label="青花鱼的海水蓝试印稿" viewBox="-44 70 488 470" style="--ink:#182e59;--second:#2863d6;--paper:#d5e2e9;background:var(--paper)"><rect width="400" height="560" fill="var(--paper)"/>
+ <g filter="url(#carve)"><defs><g id="proofFish"><path d="M0 0Q90 -103 272 -7L335 -51L324 0L345 43L272 8Q130 100 0 0Z"/>
+<g fill="var(--paper)"><circle cx="40" cy="-8" r="10"/><path d="M68 -34Q114 0 57 32Q99 -3 68 -34M106 27L248 5L132 29"/><path d="M113.0 -24q-8 17.82 -3 22.5q-11 -13.86 0 -33"/><path d="M120.3 -28q-8 17.82 0 27.5q-11 -13.86 0 -33"/><path d="M127.6 -32q-8 17.82 3 32.5q-11 -13.86 0 -33"/><path d="M134.9 -28q-8 17.82 -17 23.8q-11 -13.86 0 -33"/><path d="M142.2 -32q-8 17.82 -14 30.9q-11 -13.86 0 -33"/><path d="M149.6 -33q-8 17.82 -3 23.9q-11 -13.86 0 -33"/><path d="M156.9 -22q-8 17.82 -7 26.5q-11 -13.86 0 -33"/><path d="M164.2 -31q-8 17.82 -12 29.4q-11 -13.86 0 -33"/><path d="M171.5 -26q-8 17.82 -10 22.9q-11 -13.86 0 -33"/><path d="M178.8 -30q-8 17.82 -11 29.4q-11 -13.86 0 -33"/><path d="M186.1 -23q-8 17.82 7 32.4q-11 -13.86 0 -33"/><path d="M193.4 -24q-8 17.82 6 22.9q-11 -13.86 0 -33"/><path d="M200.8 -25q-8 17.82 -2 28.2q-11 -13.86 0 -33"/><path d="M208.1 -27q-8 17.82 -11 25.8q-11 -13.86 0 -33"/><path d="M215.4 -31q-8 17.82 0 26.6q-11 -13.86 0 -33"/><path d="M222.7 -28q-8 17.82 -3 27.6q-11 -13.86 0 -33"/></g><circle cx="38" cy="-9" r="5"/></g></defs>
+<g class="inklight"><use href="#proofFish" transform="translate(12 209) rotate(-10)"/><use href="#proofFish" transform="translate(27 452) rotate(-11)"/></g>
+<g class="inkdark"><use href="#proofFish" transform="translate(395 264) rotate(169) scale(1.09)"/></g></g>
+ <rect x="-44" y="70" width="488" height="470" filter="url(#grain)" opacity=".22" style="mix-blend-mode:multiply"/></svg><figcaption aria-live="polite">海水蓝　／　青花鱼试印</figcaption></figure></article>
+<article id="process"><h2>印版旁的笔记</h2><div><p>先印上下两条鱼，晾干后再套中间那条。两次都把纸的左下角贴紧定位线，鱼尾才不会碰到鱼背。</p><a href="#top">回到三联画，分开看两版 ↑</a></div></article></main>
+<footer id="contact" tabindex="-1"><div>约稿请写信给我　<a href="mailto:wei@example.com">wei@example.com</a></div><div class="links"><a href="../personal.html">林序的海报 ↗</a><a href="../index.html">全部示例 ↗</a></div><span>虚构作品集 · 示例邮箱</span></footer>
+<script>
+const controls=document.querySelectorAll("nav button"),stamp=document.querySelector('.stamp')
+stamp.hidden=false
+stamp.onclick=()=>controls[((+document.body.dataset.mode||0)+1)%3].click()
+controls.forEach((b,i)=>b.onclick=()=>{document.body.dataset.mode=i;stamp.setAttribute('aria-label','切换印版，当前为'+b.textContent);controls.forEach(c=>c.setAttribute("aria-pressed",c===b))})
+document.querySelector('nav').hidden=false
+const proof=document.querySelector('#proof svg')
+const choose=el=>{
+ const palette=el.parentElement.style
+ for (const [key,k] of [['paper','base'],['second','a'],['ink','b']])proof.style.setProperty('--'+key,palette.getPropertyValue('--'+k))
+ proof.setAttribute('aria-label','青花鱼的'+el.value+'试印稿')
+ document.querySelector('#proof figcaption').textContent=el.value+'　／　青花鱼试印'
+}
+document.querySelector('#proof fieldset').hidden=false
+document.querySelectorAll('#proof input').forEach(el=>el.onchange=()=>choose(el))
+addEventListener('pageshow',()=>choose(document.querySelector('#proof input:checked')))
+</script></html>

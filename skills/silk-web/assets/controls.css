@@ -1,0 +1,45 @@
+/* Opt in per control. No global reset. Set --silk-paper and --silk-ink to match. */
+.silk-chip {
+  display:inline-grid; place-items:center; position:relative;
+  min-inline-size:44px; min-block-size:44px; cursor:pointer;
+}
+.silk-chip > input[type=radio] {
+  position:absolute; inset:0; width:100%; height:100%; margin:0;
+  opacity:0; cursor:inherit;
+}
+.silk-chip > i {
+  box-sizing:border-box; width:24px; height:24px; border-radius:50%;
+  background:var(--swatch); border:1px solid #0002; pointer-events:none;
+}
+.silk-chip > input:checked + i {
+  box-shadow:0 0 0 3px var(--silk-paper,#fff),0 0 0 5px var(--silk-ink,#222);
+}
+.silk-chip > input:focus-visible + i {
+  outline:2px dashed var(--silk-ink,#222); outline-offset:8px;
+}
+.silk-chip > input:disabled + i {opacity:.45}
+dialog.silk-detail {
+  box-sizing:border-box; max-width:min(92vw,64rem); max-height:85vh;
+  overflow:auto; border:0; padding:clamp(1rem,3vw,3rem);
+  color:var(--silk-ink,#222); background:var(--silk-paper,#fff);
+  border-radius:var(--silk-radius,1.25rem);
+}
+dialog.silk-detail::backdrop { background:rgb(0 0 0 / .36) }
+@supports (backdrop-filter:blur(1px)) {
+  dialog.silk-detail::backdrop { backdrop-filter:blur(7px) }
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  dialog.silk-detail::backdrop { backdrop-filter:none }
+}
+@media (forced-colors:active) {
+  .silk-chip > input[type=radio] { position:static; width:20px; height:20px; opacity:1; appearance:auto }
+  .silk-chip > i { display:none }
+  .silk-chip > input:focus-visible { outline:2px dashed Highlight; outline-offset:3px }
+  dialog.silk-detail { border:1px solid CanvasText }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .silk-lift {transition:transform .32s cubic-bezier(.22,.7,.26,1)}
+  :is(button,a):hover .silk-lift, :is(button,a):focus-visible .silk-lift {
+    transform:translateY(var(--silk-rise,-3px)) rotate(var(--silk-turn,0deg))
+  }
+}

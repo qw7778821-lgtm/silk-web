@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Plissé · 折光台灯 — Pli 概念设计</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#201e1a;font:15px system-ui;--edge:4.3vw;--tone:0deg;--lit:1;--color:#ff7935}
+main{height:100vh;min-height:540px;min-width:900px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 77%,#fffdf8,transparent 64%),linear-gradient(115deg,#ebe8e1,#faf9f5 55%,#edeae4)}
+main:before{content:'';position:absolute;inset:0;background:#171618;opacity:0;transition:opacity .75s}
+.dark main:before{opacity:1}.dark{color:#fffaf2}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;inset:5.5vh var(--edge) auto;z-index:2}
+strong{display:flex;align-items:center;gap:10px;letter-spacing:-2px;font:650 33px/1 system-ui}
+button{cursor:pointer;border:none;background:none;color:inherit;padding:0;font:inherit;transition:transform .25s}button:hover{transform:scale(1.06)}button:active{transform:scale(.95)}
+#night{display:grid;place-items:center;border:1px solid #87847d66;width:49px;height:49px;border-radius:50%}
+figure{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);margin:0;width:min(54vw,79vh);aspect-ratio:1}
+figure:before,figure:after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:180%;height:124%;top:-17%;background:radial-gradient(ellipse,color-mix(in srgb,var(--color) 47%,transparent),transparent 66%);filter:blur(22px);opacity:calc(.46 * var(--lit));transition:opacity .7s}
+.dark figure:before{opacity:calc(.88 * var(--lit))}
+figure:after{width:122%;height:12%;top:88%;background:radial-gradient(ellipse,#38231566,transparent 64%);filter:blur(9px)}
+i{position:absolute;top:92.6%;width:51%;height:3.8%;left:24.5%;border-radius:50%;background:#1c1008a8;filter:blur(6px)}
+img{width:100%;position:absolute;z-index:1;pointer-events:none;filter:brightness(calc(.64 + .36 * var(--lit)));clip-path:inset(46.6% 0 0);transition:filter .45s}
+.dark img{filter:brightness(calc(.21 + .37 * var(--lit)))}
+img+img,.dark img+img{clip-path:inset(0 0 53.35%);filter:hue-rotate(var(--tone)) brightness(calc(.39 + .66 * var(--lit)))}
+#pull{position:absolute;left:54%;top:47%;width:22%;height:22%;z-index:2}
+footer{top:auto;bottom:6vh;align-items:flex-end}
+h1{font:normal clamp(68px,7.7vw,145px)/1 'Times New Roman',serif;letter-spacing:-.065em;margin:0 0 .15em -.04em}
+small{font-size:15px;letter-spacing:.15em}
+aside{display:flex;gap:17px;padding:8px 4px}
+aside button{width:30px;height:30px;border-radius:50%;background:linear-gradient(155deg,#ffffff50,transparent 45%,#220b0033),var(--ink);box-shadow:inset 0 1px 3px #0003}
+[aria-pressed=true]:not(#night){outline:1px solid currentColor;outline-offset:5px}
+label{display:flex;position:absolute;top:50%;right:var(--edge);width:49px;align-items:center;transform:translateY(-50%);flex-direction:column;gap:18px;font:13px system-ui;font-variant-numeric:tabular-nums}
+input{appearance:none;writing-mode:vertical-lr;direction:rtl;cursor:pointer;border-radius:24px;width:6px;height:20vh;background:linear-gradient(to top,currentColor var(--level,85%),#918b8144 0);color:inherit}
+input::-webkit-slider-thumb{appearance:none;background:white;border-radius:50%;width:23px;height:23px;box-shadow:0 2px 9px #160e0538,0 0 1px #0005}
+@media(prefers-reduced-motion:reduce){*,:before{transition:none!important}}
+</style>
+<main><header><strong><svg width="36" height="32" viewBox="0 0 36 32" stroke="currentColor" stroke-width="3"><path d="M2 27L11 5M10 27L15 5M18 27V5M26 27L21 5M34 27L25 5"/></svg>Pli</strong><button id="night" aria-label="夜间环境" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/></svg></button></header>
+<figure><i></i><img src="lamp.png" alt="褶皱灯罩与镜面金属底座"><img src="lamp.png" alt=""><button id="pull" aria-label="拉绳开关" title="拉绳开关"></button></figure>
+<label><svg viewBox="0 0 24 24" width="24" stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><input type="range" value="85" aria-label="亮度"><output>85%</output></label>
+<footer><div><h1>Plissé</h1><small>折光台灯　·　<span>柿橙</span></small></div><aside aria-label="灯罩颜色"></aside></footer></main>
+<script>
+const $=s=>document.querySelector(s),set=(k,v)=>document.body.style.setProperty('--'+k,v),range=$('input')
+for(const [name,color,tone] of [['柿橙','#ec4b11',0],['苔绿','#699039',80],['鸢尾','#9267c9',254]]){
+const b=document.createElement('button');b.style.setProperty('--ink',color);b.title=name;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',!tone)
+b.onclick=()=>{for(const x of $('aside').children)x.setAttribute('aria-pressed',x===b);set('tone',tone+'deg');set('color',color);$('span').textContent=name};$('aside').append(b)}
+$('#night').onclick=e=>e.currentTarget.setAttribute('aria-pressed',document.body.classList.toggle('dark'))
+let last=85
+range.oninput=()=>{const n=+range.value;if(n)last=n;set('lit',n/85);set('level',n+'%');$('output').value=n+'%'}
+$('#pull').onclick=()=>{range.value=+range.value?0:last;range.oninput()}
+</script></html>
