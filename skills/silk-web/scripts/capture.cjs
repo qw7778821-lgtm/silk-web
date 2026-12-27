@@ -144,20 +144,73 @@ function reviewCopy() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
   const counts = new Map(), instructions = new Set()
   const range = document.createRange()
+  const sizes = new Set(), hues = new Set(), actions = new Set(), headings = new Set()
+  const controls = 'button,a[href],[role="button"]'
+  const excluded = 'nav,header[role="banner"],footer,[role="navigation"],[role="radiogroup"],[role="tablist"],[role="toolbar"],[aria-pressed],[role="radio"]'
+  // Count distinct chromatic families on text and labelled controls only.
+  function ink(color) {
+    const parts = color.match(/^rgba?\((.+)\)$/)
+    if (!parts) return
+    const [r,g,b,a=1] = parts[1].split(',').map(Number)
+    const top = Math.max(r,g,b), delta = top-Math.min(r,g,b)
+    if (a<0.5 || delta<40 || delta/top<0.32) return
+    const sector = top===r ? (g-b)/delta : top===g ? 2+(b-r)/delta : 4+(r-g)/delta
+    hues.add(Math.round((sector+6)*60)%360)
+  }
+  function visible(r,el) {
+    let left=Math.max(0,r.left), right=Math.min(innerWidth,r.right)
+    let top=Math.max(0,r.top), bottom=Math.min(innerHeight,r.bottom)
+    for (;el && el!==document.body;el=el.parentElement) {
+      const css=getComputedStyle(el)
+      if (css.opacity==='0' || css.contentVisibility==='hidden') return false
+      if (css.display==='contents' || css.display==='inline') continue
+      const box=el.getBoundingClientRect()
+      if (css.overflowX!=='visible') {left=Math.max(left,box.left);right=Math.min(right,box.right)}
+      if (css.overflowY!=='visible') {top=Math.max(top,box.top);bottom=Math.min(bottom,box.bottom)}
+    }
+    return right-left>1 && bottom-top>1
+  }
   while (walker.nextNode()) {
     const node = walker.currentNode, parent = node.parentElement
     const text = node.data.replace(/\s+/g,' ').trim()
-    if (!parent || text.length < 2 || parent.closest('script,style,textarea,select,[contenteditable],svg,template')) continue
+    if (!parent || !text || parent.closest('script,style,textarea,select,[contenteditable],svg,template')) continue
     if (parent.checkVisibility && !parent.checkVisibility({opacityProperty:true,visibilityProperty:true})) continue
     const rect = parent.getBoundingClientRect()
     if (rect.width <= 1 || rect.height <= 1 || rect.bottom <= 0 || rect.top >= innerHeight) continue
     range.selectNodeContents(node)
-    if (![...range.getClientRects()].some(r=>r.right>0 && r.left<innerWidth && r.bottom>0 && r.top<innerHeight)) continue
+    if (![...range.getClientRects()].some(r=>r.right>0 && r.left<innerWidth && r.bottom>0 && r.top<innerHeight && visible(r,parent))) continue
+    if (!parent.closest(excluded)) {
+      const style=getComputedStyle(parent)
+      sizes.add(Math.round(parseFloat(style.fontSize)))
+      ink(style.color)
+      const title=parent.closest('h1,h2,[role="heading"]')
+      if (title && parseFloat(style.fontSize)>=32) headings.add(title)
+      const action=parent.closest(controls)
+      if (action && !actions.has(action)) {
+        const fill=getComputedStyle(action).backgroundColor
+        if (/^rgb\(/.test(fill) || /^rgba\(.+, (0\.[6-9]\d*|1)\)$/.test(fill)) {
+          ink(fill)
+          actions.add(action)
+        }
+      }
+    }
+    if (text.length < 2) continue
     if (text.length <= 32) counts.set(text, (counts.get(text)||0)+1)
     if (/(点击|点按|轻触|按下|拖动|滑动|悬停|长按|双击|左右滑|切换后|当前选中|背景与文字|即可查看|click (here|to)|tap to|drag (the|to)|hover (over|to))/i.test(text))
       instructions.add(text.slice(0,100))
   }
-  return {instructions:[...instructions].slice(0,15), repeated:[...counts].filter(([,n])=>n>1).slice(0,15)}
+  const families=[]
+  for (const hue of [...hues].sort((a,b)=>a-b)) {
+    if (families.every(h=>Math.abs(h-hue)>=40 && Math.abs(h-hue)<=320)) families.push(hue)
+  }
+  const focusReview={fontPx:[...sizes].sort((a,b)=>a-b),hueDegrees:families,
+    filledActions:actions.size,largeHeadings:headings.size,notes:[]}
+  const notes=focusReview.notes
+  if (sizes.size>=6) notes.push('字号较多，先比较同级文字能否共用字号。')
+  if (families.length>=3) notes.push('文字和操作出现多种强调色，检查是否各有语义。')
+  if (actions.size>=3) notes.push('多个实底操作同时出现，确认主操作容易找到。')
+  if (headings.size>=2) notes.push('多个大标题同屏，检查是否处于正常章节交界。')
+  return {focusReview,instructions:[...instructions].slice(0,15), repeated:[...counts].filter(([,n])=>n>1).slice(0,15)}
 }
 
 function viewports(spec = 'desktop') {
@@ -196,7 +249,8 @@ async function main() {
           overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
           failedImages:[...document.images].filter(i=>i.currentSrc && i.complete && !i.naturalWidth).length
         }))
-        metrics.copyReview = await page.evaluate(reviewCopy)
+        const {focusReview,...copyReview} = await page.evaluate(reviewCopy)
+        Object.assign(metrics,{focusReview,copyReview})
         const file = prefix+'-'+state+'.png'
         await page.screenshot({path:path.join(dir,file)})
         results.push({file,width,height,...metrics,errors:[...errors]})
@@ -205,7 +259,16 @@ async function main() {
       await page.close()
     }
     await fs.writeFile(path.join(dir,'observations.json'),JSON.stringify(results,null,2))
-    console.log(results.length,'views captured. Inspect the PNGs. Flagged views:',results.filter(r=>r.overflow||r.failedImages||r.errors.length).length)
+    console.log(results.length,'views captured. Inspect the PNGs. Technical issues in views:',results.filter(r=>r.overflow||r.failedImages||r.errors.length).length)
+    const seen=new Set()
+    for (const {file,focusReview,copyReview} of results) {
+      const notes=[...focusReview.notes]
+      if (copyReview.instructions.length) notes.push('复看操作旁白。')
+      if (copyReview.repeated.length) notes.push('复看重复短句。')
+      if (!notes.length || seen.has(notes.join())) continue
+      seen.add(notes.join())
+      console.log('Review',file,notes.join(' '))
+    }
   } finally {await browser.close()}
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})
