@@ -45,6 +45,14 @@ An agent skill for art direction, composition and motion on websites, portfolios
 
 ## 快速安装
 
+已安装 Node.js 和 npx 时，可在终端运行下面这条命令，按提示选择助手。也可以直接下载上面的 ZIP。
+
+```sh
+npx skills add qw7778821-lgtm/silk-web --skill silk-web
+```
+
+[关于 CLI 与匿名安装统计](https://skills.sh/docs/faq)
+
 1. 在仓库的 **Releases** 中下载附件 `silk-web-skill.zip`，或从仓库源码中取出 `skills/silk-web` 文件夹。
 2. 解压安装包后，把包含 `SKILL.md` 的整个 `silk-web` 目录放入宿主的技能目录。使用 Codex 时，最终路径应为 `~/.codex/skills/silk-web/SKILL.md`。升级时先把旧目录备份到技能目录之外，再放入新版，避免混入旧样稿。
 3. 在新会话里输入下方示例。也可以在仓库里直接让代理读取 `skills/silk-web/SKILL.md`，无需安装。

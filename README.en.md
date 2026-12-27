@@ -8,6 +8,14 @@ An agent skill for art direction, composition and motion on websites, portfolios
 
 ## Getting started
 
+With Node.js and npx, run this command and select your agent. Prefer a manual install? Use the ZIP above.
+
+```sh
+npx skills add qw7778821-lgtm/silk-web --skill silk-web
+```
+
+[CLI and anonymous install statistics](https://skills.sh/docs/faq)
+
 1. Unzip the small skill download. Place the complete **silk-web** directory in the skills folder your agent reads. For Codex the entry point is `~/.codex/skills/silk-web/SKILL.md`. You can also point your assistant directly at [the instructions](skills/silk-web/SKILL.md).
 2. Start a new conversation and try “Design a website for a small lighting studio.” For slides, try “Build an editable five-slide product introduction for my headphones.”
 3. Ask the agent to review the result at the intended size. Check the visual focal point, actual interactions and legibility. Results depend on your model and available tools.
