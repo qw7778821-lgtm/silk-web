@@ -1,8 +1,16 @@
 # Silk Web
 
-用一句话开始做产品网站、个人作品集和可编辑 PPT。Silk Web 帮助设计代理判断观众第一眼该看哪里，哪些信息值得留下，哪个动作最能说明主题。
+一句话开始设计网站、作品集和可编辑 PPT。先确定观众第一眼看哪里，再决定哪些文字、动作与颜色值得留下。
 
-[MIT](LICENSE) · [快速安装](#快速安装) · [Skill 入口](skills/silk-web/SKILL.md) · [作品选](examples/index.html) · [复审记录](review/README.md)
+An agent skill for art direction, composition and motion on websites, portfolios and editable slides. [English →](README.en.md)
+
+**[在线作品选](https://qw7778821-lgtm.github.io/silk-web/)**　·　[下载 Skill · ZIP](https://github.com/qw7778821-lgtm/silk-web/releases/latest/download/silk-web-skill.zip)
+
+[![一句话开始设计网站、作品集和可编辑 PPT。先确定观众第一眼看哪里，再决定哪些文字、动作与颜色值得留下。](demo.gif)](https://qw7778821-lgtm.github.io/silk-web/)
+
+[安装指南](#快速安装)　·　[看用 Silk Web 做的个人官网](https://qw7778821-lgtm.github.io/)　·　[Skill 入口](skills/silk-web/SKILL.md)　·　[复审记录](review/README.md)
+
+## 交互案例
 
 [![Plissé 折光台灯，切换灯罩与环境光](examples/pli/preview.jpg)](examples/pli/index.html)
 
@@ -11,7 +19,7 @@
 | ![海岸影像集](examples/tide/preview.jpg) | ![曲线海报工具](examples/phase/preview.jpg) |
 | 用方向键翻阅，或从索引选一张影像。 | 调节曲线和油墨，导出矢量 SVG。 |
 
-下载并解压仓库，在桌面浏览器打开 `examples/index.html`。试试点击 Plissé 的灯绳，或在夜间环境里调光。GitHub 文件页只显示源码。案例均为虚构概念，灯具、海岸及旧案例中的建筑和产品影像由 AI 生成。Phase 的图形完全由代码绘制。
+[直接在线体验](https://qw7778821-lgtm.github.io/silk-web/)，也可以下载源码后打开 `examples/index.html`。试试点击 Plissé 的灯绳，或在夜间环境里调光。GitHub 文件页只显示源码。案例均为虚构概念，灯具、海岸及旧案例中的建筑和产品影像由 AI 生成。Phase 的图形完全由代码绘制。
 
 ## 设计自由度
 
@@ -123,3 +131,9 @@ Skill 提供设计判断和工作流程。生成 PPT 需要宿主提供演示文
 Silk Web 采用 [MIT 许可证](LICENSE)。允许使用、修改、商用与再分发。分发本项目的副本或实质性部分时，请保留版权声明与许可声明。独立安装包也附有 [LICENSE](skills/silk-web/LICENSE)。
 
 项目中的品牌研究与外部链接仅供参考，第三方商标和外部资料的权利归各自权利人所有。
+
+如果它帮你做出了愿意展示的作品，欢迎点 Star，也欢迎分享你的作品链接。
+
+---
+
+[Parallax · 比照](https://github.com/qw7778821-lgtm/parallax-desktop)　·　[Shipcheck · 发布核对](https://github.com/qw7778821-lgtm/shipcheck-skill)　·　[QW Studio](https://qw7778821-lgtm.github.io/)　·　[MIT](LICENSE)
